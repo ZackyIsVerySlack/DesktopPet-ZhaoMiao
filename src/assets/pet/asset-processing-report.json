@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 5,
+  "scope": "all",
+  "backgroundMode": "semantic-cutout",
+  "segmentationBackend": "auto",
+  "subjectKind": "illustration",
+  "generationBackground": "transparent-grid",
+  "threshold": 28,
+  "feather": 10,
+  "safeMargin": 24,
+  "targetOccupancy": 0.76,
+  "assets": [
+    {
+      "ok": false,
+      "name": "idle/idle-01.png",
+      "code": "SEGMENTATION_BACKEND_UNAVAILABLE",
+      "message": "Controlled Windows rembg setup failed once via py; it will not retry or install globally: python.exe failed: error: subprocess-exited-with-error\r\n  \r\n  × Preparing metadata (pyproject.toml) did not run successfully.\r\n  │ exit code: 1\r\n  ╰─> [21 lines of output]\r\n      + meson setup C:\\Users\\Administrator\\AppData\\Local\\Temp\\pip-install-ikylweea\\scikit-image_3f164d19ddc2461da45a1c8a80998e95 C:\\Users\\Administrator\\AppData\\Local\\Temp\\pip-install-ikylweea\\scikit-image_3f164d19ddc2461da45a1c8a80998e95\\.mesonpy-2fn6wzsw -Dbuildtype=release -Db_ndebug=if-release -Db_vscrt=md --native-file=C:\\Users\\Administrator\\AppData\\Local\\Temp\\pip-install-ikylweea\\scikit-image_3f164d19ddc2461da45a1c8a80998e95\\.mesonpy-2fn6wzsw\\meson-python-native-file.ini\r\n      The Meson build system\r\n      Version: 1.13.1\r\n      Source dir: C:\\Users\\Administrator\\AppData\\Local\\Temp\\pip-install-ikylweea\\scikit-image_3f164d19ddc2461da45a1c8a80998e95\r\n      Build dir: C:\\Users\\Administrator\\AppData\\Local\\Temp\\pip-install-ikylweea\\scikit-image_3f164d19ddc2461da45a1c8a80998e95\\.mesonpy-2fn6wzsw\r\n      Build type: native build\r\n      WARNING: Failed to activate VS environment: Could not parse vswhere.exe output\r\n      Project name: scikit-image\r\n      Project version: 0.26.0\r\n      \r\n      ..\\meson.build:1:0: ERROR: Unknown compiler(s): [['icl'], ['cl'], ['cc'], ['gcc'], ['clang'], ['clang-cl'], ['pgcc']]\r\n      The following exception(s) were encountered:\r\n      Running `icl \"\"` gave \"[WinError 2] 绯荤粺鎵句笉鍒版寚瀹氱殑鏂囦欢銆\\x82\"\r\n      Running `cl /?` gave \"[WinError 2] 绯荤粺鎵句笉鍒版寚瀹氱殑鏂囦欢銆\\x82\"\r\n      Running `cc --version` gave \"[WinError 2] 绯荤粺鎵句笉鍒版寚瀹氱殑鏂囦欢銆\\x82\"\r\n      Running `gcc --version` gave \"[WinError 2] 绯荤粺鎵句笉鍒版寚瀹氱殑鏂囦欢銆\\x82\"\r\n      Running `clang --version` gave \"[WinError 2] 绯荤粺鎵句笉鍒版寚瀹氱殑鏂囦欢銆\\x82\"\r\n      Running `clang-cl /?` gave \"[WinError 2] 绯荤粺鎵句笉鍒版寚瀹氱殑鏂囦欢銆\\x82\"\r\n      Running `pgcc --version` gave \"[WinError 2] 绯荤粺鎵句笉鍒版寚瀹氱殑鏂囦欢銆\\x82\"\r\n      \r\n      A full log can be found at C:\\Users\\Administrator\\AppData\\Local\\Temp\\pip-install-ikylweea\\scikit-image_3f164d19ddc2461da45a1c8a80998e95\\.mesonpy-2fn6wzsw\\meson-logs\\meson-log.txt\r\n      [end of output]\r\n  \r\n  note: This error originates from a subprocess, and is likely not a problem with pip.\r\nerror: metadata-generation-failed\r\n\r\n× Encountered error while generating package metadata.\r\n╰─> scikit-image\r\n\r\nnote: This is an issue with the package mentioned above, not pip.\r\nhint: See above for details.",
+      "repair": "Use macOS 14+ Apple Vision or install the pinned rembg backend; do not bypass asset QA."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file:; media-src 'self' data: blob:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>赵三水称霸日记</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <div class="brand-mark">三水</div>
+        <div class="brand-text">
+          <h1>赵三水称霸日记</h1>
+          <p id="phase-line">早班 · 食力</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="coin-chip" title="金币"><span class="coin-dot"></span><b id="coin-value">0</b></div>
+        <button class="icon-btn" id="close-btn" title="收起小屋">✕</button>
+      </div>
+    </header>
+
+    <main class="scroll" id="scroll">
+      <section class="stage" id="stage" data-scene="breakfast">
+        <div class="scene" id="scene"></div>
+        <div class="stage-top">
+          <span class="stage-name" id="stage-name">早点铺擂台</span>
+          <span class="stage-clock" id="stage-clock">本班还剩 0 小时</span>
+        </div>
+        <div class="sprite-box" id="sprite-box">
+          <div class="cos-cape" id="cos-cape"></div>
+          <img id="stage-sprite" alt="赵三水" draggable="false" />
+          <div class="cos-armor" id="cos-armor"></div>
+          <div class="cos-weapon" id="cos-weapon"></div>
+          <div class="cos-helmet" id="cos-helmet"></div>
+          <div class="cos-shoes" id="cos-shoes"></div>
+        </div>
+        <div class="bubble" id="bubble" hidden></div>
+        <div class="jail-badge" id="jail-badge" hidden>
+          <span class="jail-bars">▮▮▮</span>
+          <span id="jail-text">看守所摆烂中</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>三项修为</h2>
+          <span class="panel-hint" id="streak-hint">每小时自动 +1</span>
+        </div>
+        <div class="stat-list" id="stat-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>本班进度</h2>
+          <span class="panel-hint" id="phase-hint">早班 06:00 - 14:00</span>
+        </div>
+        <div class="phase-track" id="phase-track"></div>
+        <p class="panel-note" id="phase-note">每小时修炼值 +1，熬完八小时换班。</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>时装商城</h2>
+          <span class="panel-hint" id="shop-hint">金币全靠游戏里赢</span>
+        </div>
+        <div class="shop-grid" id="shop-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>逗他一下</h2>
+          <span class="panel-hint">右键桌宠也有</span>
+        </div>
+        <div class="action-row" id="action-row"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>小屋设置</h2>
+        </div>
+        <div class="setting-list">
+          <div class="setting-row">
+            <div><b>置顶显示</b><small>桌宠一直压在最上面</small></div>
+            <div class="toggle active" id="toggle-always-on-top"></div>
+          </div>
+          <div class="setting-row">
+            <div><b>鼠标穿透</b><small>点他就点不到，纯看</small></div>
+            <div class="toggle" id="toggle-click-through"></div>
+          </div>
+          <div class="setting-row">
+            <div><b>天津话配音</b><small>每小时那句「麻麻我升级啦」</small></div>
+            <div class="toggle active" id="toggle-voice"></div>
+          </div>
+          <div class="setting-row">
+            <div><b>桌宠大小</b><small>桌面那个小窗口</small></div>
+            <div class="size-row" id="size-row">
+              <button class="size-btn" data-scale="0.65">迷你</button>
+              <button class="size-btn active" data-scale="0.8">标准</button>
+              <button class="size-btn" data-scale="1">大</button>
+              <button class="size-btn" data-scale="1.2">超大</button>
+            </div>
+          </div>
+        </div>
+        <div class="foot-stats" id="foot-stats"></div>
+      </section>
+    </main>
+
+    <div class="overlay" id="game-overlay" hidden>
+      <div class="game-panel">
+        <div class="game-head">
+          <div>
+            <b id="game-title">开练</b>
+            <small id="game-sub">难度 1</small>
+          </div>
+          <button class="icon-btn" id="game-close">✕</button>
+        </div>
+        <div class="game-bar-wrap">
+          <div class="game-bar" id="game-bar"><i id="game-bar-fill"></i></div>
+          <div class="game-hud" id="game-hud"></div>
+        </div>
+        <div class="game-body" id="game-body"></div>
+        <div class="game-foot" id="game-foot"></div>
+      </div>
+    </div>
+
+    <div class="overlay" id="result-overlay" hidden>
+      <div class="result-panel">
+        <div class="result-title" id="result-title">赢了</div>
+        <img class="result-sprite" id="result-sprite" alt="赵三水">
+        <div class="result-lines" id="result-lines"></div>
+        <div class="result-actions">
+          <button class="btn btn-ghost" id="result-close">收工</button>
+          <button class="btn btn-primary" id="result-again">再来一局</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+  </div>
+</body>
+</html>
