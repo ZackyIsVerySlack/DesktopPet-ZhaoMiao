@@ -1,0 +1,39 @@
+name: 打包并更新 Release
+
+# 本地网盘上传单文件卡 64MB，走 CI 自己打包再传就行；版本号被模板哈希锁死，所以覆盖 v1.0.0 的同名 asset。
+on:
+  push:
+    paths:
+      - '.github/workflows/release-asset.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run package:win
+
+      - name: 压缩成发布包
+        shell: pwsh
+        run: |
+          $build = 'release\赵三水称霸日记-win32-x64-ready-to-run'
+          $zip = 'release\ZhaoSanshuiDiary-v1.0.0-win32-x64.zip'
+          Compress-Archive -Path "$build\*" -DestinationPath $zip -CompressionLevel Optimal
+          Get-Item $zip | Select-Object Name, Length
+
+      - name: 覆盖 release asset
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v1.0.0 "release\ZhaoSanshuiDiary-v1.0.0-win32-x64.zip" --clobber
