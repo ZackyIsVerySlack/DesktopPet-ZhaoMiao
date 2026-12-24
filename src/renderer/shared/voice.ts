@@ -91,7 +91,8 @@ export function playVoice(key: VoiceKey): void {
   const source = VOICE_DATA[key];
   if (!source) return;
   const now = Date.now();
-  if (current && now - lastPlayedAt < 600) return;
+  // 600ms 太宽：连点两个按钮时第二下只出动画不出声，用户会当成没配音。只挡同一帧的重复触发。
+  if (current && now - lastPlayedAt < 150) return;
   try {
     if (current) current.pause();
     const audio = new Audio(source);
