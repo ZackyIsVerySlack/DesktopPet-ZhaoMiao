@@ -1,0 +1,7 @@
+# 模板哈希按 LF 计算，Windows 上 CRLF 检出会让 preflight 误报模板被改。
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.wav binary
+*.zip binary
