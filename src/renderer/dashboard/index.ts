@@ -4,7 +4,7 @@ import { COSMETICS, SLOT_LABEL } from '../shared/cosmetics';
 import type { Slot } from '../shared/cosmetics';
 import { DiaryEngine, STAT_META } from '../shared/cultivation';
 import type { DiarySnapshot, StatKey } from '../shared/cultivation';
-import { playVoice, setVoiceEnabled, VOICE_LINES, randomTaunt, pickLine, CLICK_LINES, WIN_LINES, LOSE_LINES } from '../shared/voice';
+import { playVoice, setVoiceEnabled, VOICE_LINES, randomTaunt, pickLine, CLICK_LINES, WIN_LINES, LOSE_LINES, type VoiceKey } from '../shared/voice';
 import { startGame } from './games';
 import type { GameHandle } from './games';
 import './index.css';
@@ -355,7 +355,16 @@ function renderActions(): void {
       animate(interaction.stateId, 2600);
       const line = interaction.feedback[0] ?? randomTaunt();
       say(line);
-      const key = interaction.stateId === 'visit-jail' ? 'jail' : 'greet';
+      // 每个按钮配自己的台词；原来全用 greet，几段一模一样的话听不出是对应哪个动作。
+      // 探监那条 interaction 的 stateId 就叫 jail，别拿 id 去比。
+      const key: VoiceKey =
+        interaction.stateId === 'jail'
+          ? 'jail'
+          : interaction.stateId === 'taunt'
+            ? pickLine(LOSE_LINES)
+            : interaction.stateId === 'beg'
+              ? pickLine(WIN_LINES)
+              : 'greet';
       playVoice(key);
       void refreshStats();
     });
@@ -497,22 +506,32 @@ function finishGame(kind: StatKey, win: boolean, score: number): void {
 
 /* ---------------- 事件 ---------------- */
 
+// 开场由桌宠窗口念自我介绍；小屋启动时是隐藏的，整点结算会一口气冒出好几段播报跟它叠音，先闭嘴。
+let audioArmed = false;
+window.setTimeout(() => {
+  audioArmed = true;
+}, 10000);
+
+function speak(key: VoiceKey): void {
+  if (audioArmed) playVoice(key);
+}
+
 engine.subscribe((event) => {
   if (event.type === 'levelup') {
     // 用户点名每小时必须来一句「麻麻我升级啦」，多熬的钟点再补一句嚣张的。
-    playVoice('levelup');
+    speak('levelup');
     say(VOICE_LINES.levelup);
     animate('levelup', 3000);
-    if (event.hours > 1) window.setTimeout(() => playVoice('levelup2'), 2000);
+    if (event.hours > 1) window.setTimeout(() => speak('levelup2'), 2000);
   } else if (event.type === 'phase-shift') {
-    playVoice('phase');
+    speak('phase');
     say(VOICE_LINES.phase);
     toast(`换班：${event.phase.label}`);
   } else if (event.type === 'jail') {
-    playVoice('jail');
+    speak('jail');
     say(VOICE_LINES.jail);
   } else if (event.type === 'release') {
-    playVoice('out');
+    speak('out');
     say(VOICE_LINES.out);
     animate('happy', 2400);
   }
@@ -611,17 +630,22 @@ async function boot(): Promise<void> {
   await refreshStats();
   renderAll();
   startSpriteLoop();
-  say(VOICE_LINES.greet, 5200);
-  playVoice('greet');
   window.setInterval(() => {
     engine.tick();
     renderAll();
   }, 20000);
   // 小屋被收起时渲染器只会降频，回到前台必须补一次整点结算。
+  // 开场招呼挪到第一次真正露脸时再喊，免得隐藏窗口抢在自我介绍前面出声。
+  let greeted = false;
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
       engine.tick();
       renderAll();
+      if (!greeted) {
+        greeted = true;
+        say(VOICE_LINES.greet, 5200);
+        playVoice('greet');
+      }
     }
   });
 }
